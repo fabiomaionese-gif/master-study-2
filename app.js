@@ -71,15 +71,21 @@ async function seed(){
    "Legislação administrativa federal aplicável ao cargo, conforme edital vigente"
   ]
  };
+ const normName=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/^nocoes de\s+/,"").replace(/[^a-z0-9]+/g," ").trim();
+ const aliases={"Noções de Informática":["informatica","informatica basica"],"Noções de Administração":["administracao","administracao geral"],"Noções de Arquivologia":["arquivologia"],"Noções de Direito Constitucional":["direito constitucional"],"Noções de Direito Administrativo":["direito administrativo"]};
  for(const exam of prfExams){
   for(const [name,topics] of Object.entries(catalog)){
-   const subject=subs.find(x=>x.examId===exam.id&&String(x.name||"").trim().toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"));
-   if(!subject)continue;
+   const keys=[normName(name),...(aliases[name]||[]).map(normName)];
+   let subject=subs.find(x=>x.examId===exam.id&&keys.includes(normName(x.name)));
+   // Se a disciplina do PRF não existir, cria-a sem tocar em disciplinas de outros concursos.
+   if(!subject){subject={id:uid(),name,examId:exam.id,incidence:5,importance:5,difficulty:5,reviewNeed:5,topics:[],priority:"Complementar",updatedAt:new Date().toISOString()};subs.push(subject);}
    const current=Array.isArray(subject.topics)?subject.topics:[];
-   const known=new Set(current.map(x=>String(x).trim().toLocaleLowerCase("pt-BR")));
+   const known=new Set(current.map(x=>normName(x)));
    const merged=[...current];
-   for(const topic of topics){const key=topic.toLocaleLowerCase("pt-BR");if(!known.has(key)){merged.push(topic);known.add(key);}}
-   if(merged.length!==current.length){subject.topics=merged;subject.updatedAt=new Date().toISOString();await put("subjects",subject);}
+   for(const topic of topics){const key=normName(topic);if(!known.has(key)){merged.push(topic);known.add(key);}}
+   subject.name=name;subject.topics=merged;subject.updatedAt=new Date().toISOString();
+   const score=paretoScore(subject);subject.priority=score>=7?"Prioritária":score>=4?"Complementar":"Residual";
+   await put("subjects",subject);
   }
  }
 }

@@ -51,3 +51,10 @@ Ao abrir a aplicação atualizada, os 12 tópicos preparatórios baseados no con
 
 ## Versão 2.5 — cadastro automático dos assuntos PRF
 Ao abrir a aplicação atualizada, a inicialização acrescenta os tópicos preparatórios às disciplinas PRF já existentes, sem duplicar os que já estiverem cadastrados. Preserva os dados e assuntos anteriores. A lista é uma base de estudo de referência, parcialmente inspirada no edital de 2014 e complementada para estudo; não substitui o próximo edital oficial.
+
+
+## Correção 2.5.1 — PRF
+- Na inicialização, completa automaticamente os assuntos das nove disciplinas do concurso PRF.
+- Reconhece variações comuns de nomes (ex.: Informática / Noções de Informática).
+- Cria a disciplina PRF correspondente quando estiver ausente, sem alterar disciplinas de outros concursos.
+- Mantém os dados locais já existentes; não limpa o IndexedDB.
