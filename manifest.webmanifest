@@ -1,0 +1,12 @@
+{
+  "name": "MASTER STUDY 2.0",
+  "short_name": "Master Study",
+  "description": "Sistema pessoal de estudos para concursos",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "orientation": "portrait",
+  "icons": []
+}

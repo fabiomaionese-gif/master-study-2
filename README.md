@@ -1,0 +1,32 @@
+# MASTER STUDY 2.0
+
+Aplicação Web responsiva, individual, dark, local-first e instalável como PWA.
+
+## Tecnologias
+- HTML5, CSS3 e JavaScript sem framework obrigatório.
+- IndexedDB para dados locais.
+- Service Worker para cache/offline.
+- PWA para instalação no Android.
+- Hospedagem estática HTTPS (ex.: GitHub Pages).
+
+## Executar
+Abra `index.html` em um servidor local ou publique os arquivos em hospedagem HTTPS. Para instalar como PWA, use Chrome no Android e escolha "Instalar app" ou "Adicionar à tela inicial", conforme a opção exibida.
+
+## Funcionalidades nesta versão
+- Dashboard com indicadores.
+- Cadastro de concursos e seleção de concurso ativo.
+- Cadastro de disciplinas e pontuação Pareto configurável.
+- Registro de sessões com revisões automáticas em 1, 7, 15 e 30 dias.
+- Cadastro, edição, resolução e histórico de tentativas de questões.
+- Agenda de revisões.
+- Relatórios de tempo e acertos.
+- Exportação e restauração de backup JSON.
+
+## Banco local
+IndexedDB `master-study-2`, stores: exams, subjects, sessions, questions, attempts, reviews, settings.
+
+## Limitações conhecidas desta versão
+- Os dados permanecem no navegador/aparelho; não há sincronização em nuvem.
+- A importação de edital PDF, extração automática de questões, flashcards, notas e cronograma automático completo são módulos de próximas versões.
+- A pontuação Pareto usa pesos iniciais e depende de dados informados pelo estudante; não prevê incidência de prova.
+- Esta versão foi validada sintaticamente, mas ainda precisa de testes funcionais em navegador Android real.
