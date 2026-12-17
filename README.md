@@ -47,3 +47,7 @@ Na tela Disciplinas, use “Cadastrar várias matérias”. A lista inicial traz
 
 ## Versão 2.4 — assuntos de Raciocínio Lógico (PRF)
 Ao abrir a aplicação atualizada, os 12 tópicos preparatórios baseados no conteúdo programático do edital PRF 2014 serão incluídos na disciplina “Raciocínio Lógico” dos concursos cujo nome contenha “PRF”. A atualização preserva os assuntos já existentes e não altera sessões, questões, revisões ou outros concursos.
+
+
+## Versão 2.5 — cadastro automático dos assuntos PRF
+Ao abrir a aplicação atualizada, a inicialização acrescenta os tópicos preparatórios às disciplinas PRF já existentes, sem duplicar os que já estiverem cadastrados. Preserva os dados e assuntos anteriores. A lista é uma base de estudo de referência, parcialmente inspirada no edital de 2014 e complementada para estudo; não substitui o próximo edital oficial.

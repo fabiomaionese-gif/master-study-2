@@ -15,31 +15,72 @@ function clearStore(store){return new Promise((res,rej)=>{const t=db.transaction
 async function seed(){
  const e=await all("exams");
  if(!e.length)await put("settings",{id:"activeExam",value:null});
- // Preenche os assuntos históricos do edital PRF/2014 sem apagar dados já cadastrados.
+ // Conteúdos preparatórios de referência para PRF — Agente Administrativo.
+ // A base histórica é o edital de 2014; confirmar e ajustar quando sair novo edital.
  const prfExams=e.filter(x=>/PRF/i.test(String(x.name||"")));
  const subs=await all("subjects");
- const topics=[
-  "Estruturas lógicas",
-  "Lógica de argumentação: analogias, inferências, deduções e conclusões",
-  "Lógica sentencial (ou proposicional)",
-  "Proposições simples e compostas",
-  "Tabelas-verdade",
-  "Equivalências lógicas",
-  "Leis de De Morgan",
-  "Diagramas lógicos",
-  "Lógica de primeira ordem",
-  "Princípios de contagem e probabilidade",
-  "Operações com conjuntos",
-  "Problemas aritméticos, geométricos e matriciais"
- ];
+ const catalog={
+  "Língua Portuguesa":[
+   "Compreensão e interpretação de textos", "Tipologia e gêneros textuais", "Ortografia oficial", "Acentuação gráfica",
+   "Emprego das classes de palavras", "Emprego do sinal indicativo de crase", "Sintaxe da oração e do período",
+   "Pontuação", "Concordância nominal e verbal", "Regência nominal e verbal", "Significação das palavras",
+   "Redação de correspondências oficiais"
+  ],
+  "Ética e Conduta Pública":[
+   "Ética, moral, princípios e valores", "Ética no serviço público", "Deveres e proibições do servidor público",
+   "Conduta ética e conflito de interesses", "Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (Decreto nº 1.171/1994)",
+   "Lei de Improbidade Administrativa: noções gerais e alterações", "Responsabilidade, transparência e interesse público"
+  ],
+  "Raciocínio Lógico":[
+   "Estruturas lógicas", "Lógica de argumentação: analogias, inferências, deduções e conclusões", "Lógica sentencial (ou proposicional)",
+   "Proposições simples e compostas", "Tabelas-verdade", "Equivalências lógicas", "Leis de De Morgan", "Diagramas lógicos",
+   "Lógica de primeira ordem", "Princípios de contagem e probabilidade", "Operações com conjuntos", "Problemas aritméticos, geométricos e matriciais"
+  ],
+  "Noções de Direito Constitucional":[
+   "Constituição: conceito, classificações e princípios fundamentais", "Direitos e garantias fundamentais", "Direitos e deveres individuais e coletivos",
+   "Direitos sociais e nacionalidade", "Organização político-administrativa do Estado", "Administração Pública na Constituição Federal (artigos 37 a 41)",
+   "Poder Executivo: atribuições e responsabilidades", "Segurança pública na Constituição Federal (art. 144)"
+  ],
+  "Noções de Direito Administrativo":[
+   "Estado, governo e Administração Pública: conceitos", "Princípios expressos e implícitos da Administração Pública",
+   "Organização administrativa: administração direta e indireta", "Poderes administrativos", "Atos administrativos: conceitos, requisitos, atributos e espécies",
+   "Agentes públicos: espécies, cargos, empregos e funções", "Responsabilidade civil do Estado", "Processo administrativo: noções gerais",
+   "Licitações e contratos administrativos: noções gerais e legislação vigente"
+  ],
+  "Noções de Administração":[
+   "Noções de administração: conceitos, objetivos e funções", "Planejamento, organização, direção e controle", "Estrutura organizacional e departamentalização",
+   "Gestão de processos e de projetos: noções", "Comunicação organizacional", "Gestão de pessoas: motivação, liderança e trabalho em equipe",
+   "Qualidade no atendimento ao público", "Gestão de materiais e patrimônio", "Noções de administração financeira e orçamentária"
+  ],
+  "Noções de Arquivologia":[
+   "Conceitos fundamentais de arquivo, documento e informação", "Teoria das três idades: arquivos corrente, intermediário e permanente",
+   "Classificação, avaliação e destinação de documentos", "Gestão de documentos", "Métodos de arquivamento e ordenação",
+   "Protocolo: recebimento, registro, distribuição e tramitação", "Conservação e preservação de documentos", "Acesso e sigilo de documentos: noções"
+  ],
+  "Noções de Informática":[
+   "Conceitos básicos de hardware e software", "Sistemas operacionais: noções de Windows", "Gerenciamento de arquivos e pastas",
+   "Editor de textos: Microsoft Word ou equivalente", "Planilhas eletrônicas: Microsoft Excel ou equivalente", "Apresentações: PowerPoint ou equivalente",
+   "Internet, intranet e navegadores", "Correio eletrônico e ferramentas de comunicação", "Segurança da informação: vírus, malware, phishing e proteção de dados",
+   "Computação em nuvem e cópias de segurança"
+  ],
+  "Legislação Relativa à PRF":[
+   "Lei nº 9.654/1998: carreira de Policial Rodoviário Federal (noções e alterações)",
+   "Lei nº 8.112/1990: regime jurídico dos servidores públicos civis da União (noções)",
+   "Lei nº 9.503/1997: Código de Trânsito Brasileiro — noções relacionadas às competências da PRF",
+   "Decreto nº 1.655/1995: competência da Polícia Rodoviária Federal", "Estrutura e competências institucionais da PRF",
+   "Legislação administrativa federal aplicável ao cargo, conforme edital vigente"
+  ]
+ };
  for(const exam of prfExams){
-  const subject=subs.find(x=>x.examId===exam.id&&/^(raciocínio lógico|raciocinio logico)$/i.test(String(x.name||"")));
-  if(!subject)continue;
-  const current=Array.isArray(subject.topics)?subject.topics:[];
-  const known=new Set(current.map(x=>String(x).trim().toLocaleLowerCase("pt-BR")));
-  const merged=[...current];
-  for(const topic of topics){const key=topic.toLocaleLowerCase("pt-BR");if(!known.has(key)){merged.push(topic);known.add(key);}}
-  if(merged.length!==current.length){subject.topics=merged;subject.updatedAt=new Date().toISOString();await put("subjects",subject);}
+  for(const [name,topics] of Object.entries(catalog)){
+   const subject=subs.find(x=>x.examId===exam.id&&String(x.name||"").trim().toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"));
+   if(!subject)continue;
+   const current=Array.isArray(subject.topics)?subject.topics:[];
+   const known=new Set(current.map(x=>String(x).trim().toLocaleLowerCase("pt-BR")));
+   const merged=[...current];
+   for(const topic of topics){const key=topic.toLocaleLowerCase("pt-BR");if(!known.has(key)){merged.push(topic);known.add(key);}}
+   if(merged.length!==current.length){subject.topics=merged;subject.updatedAt=new Date().toISOString();await put("subjects",subject);}
+  }
  }
 }
 function notify(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
