@@ -19,6 +19,8 @@ Abra `index.html` em um servidor local ou publique os arquivos em hospedagem HTT
 - Registro de sessões com revisões automáticas em 1, 7, 15 e 30 dias.
 - Cadastro, edição, resolução e histórico de tentativas de questões.
 - Agenda de revisões.
+- Cronograma semanal sugerido por prioridades Pareto, assuntos do edital, dias e horas disponíveis.
+- Cadastro de assuntos do edital por disciplina.
 - Relatórios de tempo e acertos.
 - Exportação e restauração de backup JSON.
 
@@ -27,6 +29,6 @@ IndexedDB `master-study-2`, stores: exams, subjects, sessions, questions, attemp
 
 ## Limitações conhecidas desta versão
 - Os dados permanecem no navegador/aparelho; não há sincronização em nuvem.
-- A importação de edital PDF, extração automática de questões, flashcards, notas e cronograma automático completo são módulos de próximas versões.
+- A importação de edital PDF, extração automática de questões, flashcards, notas e importação automática de PDF e flashcards são módulos de próximas versões. O cronograma semanal usa os assuntos cadastrados manualmente.
 - A pontuação Pareto usa pesos iniciais e depende de dados informados pelo estudante; não prevê incidência de prova.
 - Esta versão foi validada sintaticamente, mas ainda precisa de testes funcionais em navegador Android real.
