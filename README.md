@@ -66,3 +66,11 @@ Ao abrir a aplicação atualizada, a inicialização acrescenta os tópicos prep
 - A aplicação é executada uma única vez; inicializações posteriores não sobrescrevem as notas personalizadas.
 - Mantém o banco IndexedDB e os identificadores dos registros existentes. Faça backup JSON antes de atualizar.
 - Teste de sintaxe JavaScript: `node --check app.js` aprovado.
+
+
+## Versão 2.7 — filtros por concurso e segurança
+- Pareto e desempenho filtrados pelo concurso ativo.
+- Sessões, questões e revisões exibidas conforme as disciplinas do concurso ativo.
+- Formulários de sessão e questão limitados às disciplinas do concurso ativo.
+- Restauração validada antes da gravação e executada em uma única transação IndexedDB.
+- Navegação móvel com atalhos para Concursos, Pareto e Desempenho.
