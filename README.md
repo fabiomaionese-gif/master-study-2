@@ -32,3 +32,10 @@ IndexedDB `master-study-2`, stores: exams, subjects, sessions, questions, attemp
 - A importação de edital PDF, extração automática de questões, flashcards, notas e importação automática de PDF e flashcards são módulos de próximas versões. O cronograma semanal usa os assuntos cadastrados manualmente.
 - A pontuação Pareto usa pesos iniciais e depende de dados informados pelo estudante; não prevê incidência de prova.
 - Esta versão foi validada sintaticamente, mas ainda precisa de testes funcionais em navegador Android real.
+
+
+## Versão 2.2
+- Permite definir horas semanais individualmente por disciplina no Cronograma.
+- Valida se a soma das horas por disciplina ultrapassa a disponibilidade semanal.
+- Gera blocos de estudo distribuídos nos dias selecionados.
+- Atualiza o cache do Service Worker para carregar a nova versão.
