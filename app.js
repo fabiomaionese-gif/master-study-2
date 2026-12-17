@@ -84,9 +84,36 @@ async function seed(){
    const merged=[...current];
    for(const topic of topics){const key=normName(topic);if(!known.has(key)){merged.push(topic);known.add(key);}}
    subject.name=name;subject.topics=merged;subject.updatedAt=new Date().toISOString();
-   const score=paretoScore(subject);subject.priority=score>=7?"Prioritária":score>=4?"Complementar":"Residual";
+   // Não recalcular prioridade em toda inicialização: isso sobrescrevia avaliações do usuário.
    await put("subjects",subject);
   }
+ }
+ // Perfil inicial estimado, aplicado uma única vez e apenas às disciplinas do concurso PRF.
+ // Não representa incidência oficial de edital futuro; o usuário pode personalizar depois.
+ const profileKey="pareto-prf-initial-v1";
+ const profileDone=(await all("settings")).some(x=>x.id===profileKey&&x.value===true);
+ if(!profileDone){
+  const initial={
+   "Língua Portuguesa":"Prioritária",
+   "Noções de Administração":"Prioritária",
+   "Noções de Arquivologia":"Prioritária",
+   "Noções de Direito Administrativo":"Prioritária",
+   "Raciocínio Lógico":"Prioritária",
+   "Noções de Direito Constitucional":"Complementar",
+   "Noções de Informática":"Complementar",
+   "Ética e Conduta Pública":"Complementar",
+   "Legislação Relativa à PRF":"Complementar"
+  };
+  const current=await all("subjects");
+  for(const subject of current){
+   if(!prfExams.some(ex=>ex.id===subject.examId))continue;
+   const level=initial[subject.name];if(!level)continue;
+   const n=level==="Prioritária"?8:5.5;
+   subject.incidence=n;subject.importance=n;subject.difficulty=n;subject.reviewNeed=n;
+   subject.priority=level;subject.paretoProfile="estimativa-inicial-prf-v1";
+   await put("subjects",subject);
+  }
+  await put("settings",{id:profileKey,value:true});
  }
 }
 function notify(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}

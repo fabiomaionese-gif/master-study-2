@@ -58,3 +58,11 @@ Ao abrir a aplicação atualizada, a inicialização acrescenta os tópicos prep
 - Reconhece variações comuns de nomes (ex.: Informática / Noções de Informática).
 - Cria a disciplina PRF correspondente quando estiver ausente, sem alterar disciplinas de outros concursos.
 - Mantém os dados locais já existentes; não limpa o IndexedDB.
+
+
+## Correção 2.6 — Pareto inicial PRF
+- Aplica uma classificação inicial estimada às nove disciplinas do concurso PRF, sem alterar disciplinas de outros concursos.
+- A estimativa é identificada como preparatória, não como incidência oficial de edital futuro.
+- A aplicação é executada uma única vez; inicializações posteriores não sobrescrevem as notas personalizadas.
+- Mantém o banco IndexedDB e os identificadores dos registros existentes. Faça backup JSON antes de atualizar.
+- Teste de sintaxe JavaScript: `node --check app.js` aprovado.
