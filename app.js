@@ -12,7 +12,36 @@ function all(store){return new Promise((res,rej)=>{const t=db.transaction(store,
 function put(store,item){return new Promise((res,rej)=>{const t=db.transaction(store,"readwrite");t.objectStore(store).put(item);t.oncomplete=()=>res(item);t.onerror=()=>rej(t.error);});}
 function remove(store,id){return new Promise((res,rej)=>{const t=db.transaction(store,"readwrite");t.objectStore(store).delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
 function clearStore(store){return new Promise((res,rej)=>{const t=db.transaction(store,"readwrite");t.objectStore(store).clear();t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
-async function seed(){const e=await all("exams");if(!e.length)await put("settings",{id:"activeExam",value:null});}
+async function seed(){
+ const e=await all("exams");
+ if(!e.length)await put("settings",{id:"activeExam",value:null});
+ // Preenche os assuntos históricos do edital PRF/2014 sem apagar dados já cadastrados.
+ const prfExams=e.filter(x=>/PRF/i.test(String(x.name||"")));
+ const subs=await all("subjects");
+ const topics=[
+  "Estruturas lógicas",
+  "Lógica de argumentação: analogias, inferências, deduções e conclusões",
+  "Lógica sentencial (ou proposicional)",
+  "Proposições simples e compostas",
+  "Tabelas-verdade",
+  "Equivalências lógicas",
+  "Leis de De Morgan",
+  "Diagramas lógicos",
+  "Lógica de primeira ordem",
+  "Princípios de contagem e probabilidade",
+  "Operações com conjuntos",
+  "Problemas aritméticos, geométricos e matriciais"
+ ];
+ for(const exam of prfExams){
+  const subject=subs.find(x=>x.examId===exam.id&&/^(raciocínio lógico|raciocinio logico)$/i.test(String(x.name||"")));
+  if(!subject)continue;
+  const current=Array.isArray(subject.topics)?subject.topics:[];
+  const known=new Set(current.map(x=>String(x).trim().toLocaleLowerCase("pt-BR")));
+  const merged=[...current];
+  for(const topic of topics){const key=topic.toLocaleLowerCase("pt-BR");if(!known.has(key)){merged.push(topic);known.add(key);}}
+  if(merged.length!==current.length){subject.topics=merged;subject.updatedAt=new Date().toISOString();await put("subjects",subject);}
+ }
+}
 function notify(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
 const getSubjectName=(id,subjects)=>subjects.find(s=>s.id===id)?.name||"Disciplina removida";
 async function activeExam(){const s=await all("settings");const id=s.find(x=>x.id==="activeExam")?.value;const exams=await all("exams");return exams.find(e=>e.id===id)||exams[0]||null;}

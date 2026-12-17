@@ -43,3 +43,7 @@ IndexedDB `master-study-2`, stores: exams, subjects, sessions, questions, attemp
 
 ## Versão 2.3 — Cadastro em lote de disciplinas
 Na tela Disciplinas, use “Cadastrar várias matérias”. A lista inicial traz as nove disciplinas de referência para PRF — Agente Administrativo; é possível editar a lista antes de salvar. O cadastro é feito no concurso selecionado, ignora nomes duplicados dentro do mesmo concurso e preserva os demais dados locais.
+
+
+## Versão 2.4 — assuntos de Raciocínio Lógico (PRF)
+Ao abrir a aplicação atualizada, os 12 tópicos preparatórios baseados no conteúdo programático do edital PRF 2014 serão incluídos na disciplina “Raciocínio Lógico” dos concursos cujo nome contenha “PRF”. A atualização preserva os assuntos já existentes e não altera sessões, questões, revisões ou outros concursos.
