@@ -39,3 +39,7 @@ IndexedDB `master-study-2`, stores: exams, subjects, sessions, questions, attemp
 - Valida se a soma das horas por disciplina ultrapassa a disponibilidade semanal.
 - Gera blocos de estudo distribuídos nos dias selecionados.
 - Atualiza o cache do Service Worker para carregar a nova versão.
+
+
+## Versão 2.3 — Cadastro em lote de disciplinas
+Na tela Disciplinas, use “Cadastrar várias matérias”. A lista inicial traz as nove disciplinas de referência para PRF — Agente Administrativo; é possível editar a lista antes de salvar. O cadastro é feito no concurso selecionado, ignora nomes duplicados dentro do mesmo concurso e preserva os demais dados locais.
